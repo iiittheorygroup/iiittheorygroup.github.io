@@ -1,0 +1,10 @@
+# Configuration for the Forester notes ("the forest").
+# Build from this folder with `forester build`; the result lands in output/.
+[forest]
+trees = ["trees"]   # where the .tree files live
+assets = ["assets"] # images and other files trees can refer to
+home = "index"      # the tree shown at /forest/
+lang = "en"
+# Where the forest is published. Forester uses the path part (/forest/) for
+# every link it generates and as the folder name inside output/.
+url = "https://iiittheorygroup.github.io/forest/"

@@ -1,0 +1,17 @@
+\title{The IIIT Theory Group forest}
+
+\p{
+  This is the group's collection of mathematical notes, written with
+  [Forester](https://www.forester-notes.org/). Each note is a small
+  \em{tree}: a definition, a theorem, a worked example or a set of
+  reading-group notes. Trees can link to each other and include
+  ("transclude") each other, so bigger notes are built from smaller ones.
+}
+
+\p{
+  To add a tree, see the contributor instructions in the
+  [contributor README](https://github.com/iiittheorygroup/iiittheorygroup.github.io/blob/master/Contributors.md).
+  Back to the [main site](https://iiittheorygroup.github.io/).
+}
+
+\transclude{iiit-0001}

@@ -1,5 +1,6 @@
 .bundle/
-Gemfile
-Gemfile.lock
 vendor/
 _site/
+# Forester build output (CI rebuilds it; never commit it)
+forest/output/
+forest/build/

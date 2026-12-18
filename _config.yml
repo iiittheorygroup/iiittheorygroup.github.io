@@ -3,7 +3,26 @@ repository: iiittheorygroup/iiittheorygroup.github.io
 markdown: CommonMarkGhPages
 commonmark:
   extensions: ["table"]
-remote_theme: pmarsceill/just-the-docs
+
+# Pinned theme release. The old `pmarsceill/just-the-docs` name just redirected
+# to the theme's latest development code, so the look could change without
+# warning. Bump this tag deliberately when you want a newer version.
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+
+# Files Jekyll must not process or copy into _site/.
+# `forest/` holds the Forester sources; CI builds them separately and puts the
+# result in _site/forest/ after Jekyll is done (see .github/workflows/pages.yml).
+# Setting `exclude` can replace Jekyll's built-in list, so the usual entries are
+# repeated here.
+exclude:
+  - forest/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .bundle/
+  - .ruby-version
+  - Readme.md
+  - Contributors.md
 
 
 # just-the-docs options
@@ -12,3 +31,10 @@ aux_links:
   "View source on GitHub":
     - "//github.com/iiittheorygroup/iiittheorygroup.github.io"
 aux_links_new_tab: true
+
+# Extra sidebar entry pointing to the Forester notes, which live outside Jekyll.
+nav_external_links:
+  - title: Forest (math notes)
+    url: /forest/
+    hide_icon: true
+    opens_in_new_tab: false

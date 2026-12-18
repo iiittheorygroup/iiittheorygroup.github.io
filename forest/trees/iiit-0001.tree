@@ -1,0 +1,18 @@
+\title{Example: what a tree looks like}
+\taxon{Example}
+\date{2026-12-17}
+
+\p{
+  This tree is a template to copy. Every paragraph is wrapped in a
+  \code{p} command. Inline math goes inside a hash and braces, for example
+  #{a^2 + b^2 = c^2}, and display math uses a double hash:
+}
+
+##{\sum_{k=1}^{n} k = \frac{n(n+1)}{2}}
+
+\p{
+  To link to another tree, put its address in double square brackets,
+  like this link back to the [[index]]. To include a whole tree inside
+  another one, use the \code{transclude} command with the tree's address
+  (the home tree does this with this one).
+}
