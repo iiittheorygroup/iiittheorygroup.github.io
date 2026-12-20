@@ -1,0 +1,107 @@
+# Builds the website and publishes it to GitHub Pages.
+#
+# The site has two parts that are built separately and then merged:
+#   1. The Jekyll site (all the .md pages)  -> _site/
+#   2. The Forester notes in forest/        -> forest/output/forest/
+# The forest output is copied into _site/ so it is served at /forest/.
+#
+# How changes go live: contributors open a pull request into master. The PR
+# is built (but not deployed), so a broken page or tree shows up as a failed
+# check before merging. Merging into master builds again and deploys.
+#
+# One-time setup: in the repository's Settings -> Pages, set "Source" to
+# "GitHub Actions" (instead of "Deploy from a branch").
+
+name: Build and deploy site
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  # Allows running the workflow by hand from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One run at a time per branch or PR. On master a newer push waits for the
+# running deploy to finish; on a PR a newer push cancels the outdated build.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Change these two together when upgrading Forester; `opam show forester`
+  # lists which OCaml versions each release needs.
+  FORESTER_VERSION: "6.0"
+  OCAML_VERSION: "5.4"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # --- Jekyll -----------------------------------------------------------
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          # Ruby version comes from the .ruby-version file.
+          bundler-cache: true # runs `bundle install` and caches the gems
+
+      - name: Set up Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Build Jekyll site
+        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
+          # Lets the github-metadata plugin talk to the GitHub API without warnings.
+          JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # --- Forester ---------------------------------------------------------
+
+      - name: Set up OCaml and opam
+        uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: ${{ env.OCAML_VERSION }}
+          # Reuses compiled dependencies between runs, so installing
+          # Forester is slow only the first time.
+          dune-cache: true
+
+      - name: Install Forester
+        run: opam install -y "forester.${FORESTER_VERSION}"
+
+      - name: Build forest
+        working-directory: forest
+        # `opam exec --` runs the command with opam's tools on the PATH.
+        run: opam exec -- forester build
+
+      # --- Merge and upload ---------------------------------------------------
+
+      - name: Copy forest into the site
+        # forest/output/ already contains a forest/ folder (taken from the
+        # `url` in forest/forest.toml), so this ends up at _site/forest/.
+        run: cp -r forest/output/. _site/
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5 # uploads ./_site by default
+
+  deploy:
+    # Only publish from master, never from pull requests or other branches.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
