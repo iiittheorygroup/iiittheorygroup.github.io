@@ -5,8 +5,9 @@
 #   2. The Forester notes in forest/        -> forest/output/forest/
 # The forest output is copied into _site/ so it is served at /forest/.
 #
-# Pull requests and pushes to other branches only build (to catch errors);
-# only pushes to master actually deploy.
+# How changes go live: contributors open a pull request into master. The PR
+# is built (but not deployed), so a broken page or tree shows up as a failed
+# check before merging. Merging into master builds again and deploys.
 #
 # One-time setup: in the repository's Settings -> Pages, set "Source" to
 # "GitHub Actions" (instead of "Deploy from a branch").
@@ -15,8 +16,9 @@ name: Build and deploy site
 
 on:
   push:
-    branches: [master, forester-updation]
+    branches: [master]
   pull_request:
+    branches: [master]
   # Allows running the workflow by hand from the Actions tab.
   workflow_dispatch:
 
@@ -25,10 +27,11 @@ permissions:
   pages: write
   id-token: write
 
-# Only one deployment at a time; a newer push waits for the running one.
+# One run at a time per branch or PR. On master a newer push waits for the
+# running deploy to finish; on a PR a newer push cancels the outdated build.
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # Change these two together when upgrading Forester; `opam show forester`
