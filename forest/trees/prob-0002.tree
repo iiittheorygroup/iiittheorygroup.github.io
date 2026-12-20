@@ -1,0 +1,14 @@
+\title{Conditional probability}
+\taxon{Definition}
+\date{2026-12-20}
+
+\p{
+    Let #{E} and #{F} be events in a [probability space](prob-0001) with #{\mathbb{P}(F) > 0}.
+    The conditional probability that #{E} occurs given that #{F} occurs is
+}
+
+##{\mathbb{P}(E \mid F) = \frac{\mathbb{P}(E \cap F)}{\mathbb{P}(F)}.}
+
+\p{
+    It is well-defined only when #{F} has non-zero probability.
+}

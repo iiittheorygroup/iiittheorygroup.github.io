@@ -1,0 +1,21 @@
+\title{Probability space}
+\taxon{Definition}
+\date{2026-12-20}
+
+\def\Omega{#{\Omega}}
+\def\Family{#{\mathcal{F}}}
+
+\p{
+    A probability space #{(\Omega, \mathcal{F}, \mathbb{P})} has three components:
+    \ol{
+        \li{
+            a sample space \Omega, the set of all possible outcomes of the random process modelled,
+        }
+        \li{
+            a #{\sigma}-algebra \Family of subsets of \Omega, whose elements are called events,
+        }
+        \li{
+            a probability function #{\mathbb{P}:\mathcal{F} \rightarrow [0,1]} such that #{\mathbb{P}(\Omega) = 1} and #{\mathbb{P}(\bigcup_{i\geq 1} E_i) = \sum_{i\geq 1} \mathbb{P}(E_i)} whenever the #{E_i} are pairwise disjoint.
+        }
+    }
+}

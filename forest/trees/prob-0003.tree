@@ -1,0 +1,9 @@
+\title{Independent events}
+\taxon{Definition}
+\date{2026-12-20}
+
+\p{
+    Events #{E_1, \dots, E_n} in a [probability space](prob-0001) are independent if and only if
+    #{\mathbb{P}(\bigcap_{i \in I} E_i) = \prod_{i \in I} \mathbb{P}(E_i)}
+    for every subset #{I} of #{\{1, \dots, n\}}.
+}

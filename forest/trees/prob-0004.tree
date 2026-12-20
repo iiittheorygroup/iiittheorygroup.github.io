@@ -1,0 +1,10 @@
+\title{Probability basics}
+\date{2026-12-20}
+
+\p{
+    The basic definitions of probability theory, in reading order.
+}
+
+\transclude{prob-0001}
+\transclude{prob-0002}
+\transclude{prob-0003}
