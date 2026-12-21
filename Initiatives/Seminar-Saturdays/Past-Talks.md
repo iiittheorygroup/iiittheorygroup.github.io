@@ -10,6 +10,10 @@ permalink: /Initiatives/Seminar-Saturdays/Past-Talks
 Past Talks
 ==========
 
+Monsoon 2026 (Aug - Dec)
+-----------
+- [(#031) **On the Automophism Groups of Berman Codes and associated Abelian Codes** - Harshvardhan Pandey](/Initiatives/Seminar-Saturdays/Past-Talks/031)
+
 Spring 2021 (Jan - May)
 -----------
 - [(#030) **How fast do quantum walks mix?** - Dr. Shantanav Chakraborty](/Initiatives/Seminar-Saturdays/Past-Talks/030)

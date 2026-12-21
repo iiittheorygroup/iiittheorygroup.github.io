@@ -10,12 +10,21 @@ Current Team
 
 - [Vishesh Saraswat](https://github.com/vishesh312) - Admin (2025-), Moderator (2024-2025)
 - [Raghav Doshi](https://github.com/the-purple-jedi) - Admin (2025-), Moderator (2024-2025)
-- Nandini Chakaravarthy - Moderator (2025-)
-- Navneet Gupta - Moderator (2025-)
-- Pratyush Vempati - Moderator (2025-)
-- Rishith Sunil - Moderator (2025-)
-- Salvik Nautiyal - Moderator (2024-)
-- Sohan Thummala - Moderator (2025-)
+- Nandini Chakravarthy - Admin (2026-), Moderator (2025-2026)
+- Navneet Gupta - Admin (2026-), Moderator (2025-2026)
+- Pratyush Vempati - Admin (2026-), Moderator (2025-2026)
+- Rishith Sunil - Admin (2026-), Moderator (2025-2026)
+- Sohan Thummala - Admin (2026-), Moderator (2025-2026)
+- Ashwin Aravind - Moderator (2026-)
+- Arnav Gupta - Moderator (2026-)
+- Arush Sharma - Moderator (2026-)
+- Ashwin Krishna Hari - Moderator (2026-)
+- Emmanuel Roshan Jaiby - Moderator (2026-)
+- Kimaya Arora - Moderator (2026-)
+- Navya Saini - Moderator (2026-)
+- Sai Sreemayee Sistla - Moderator (2026-)
+- Vidushi Agarwal - Moderator (2026-)
+- Vinayak Sharma - Moderator (2026-)
 
 
 Past Team
@@ -43,3 +52,4 @@ Past Team
 - Aryaman Kohle - Moderator (2023-2024)
 - [Monish Singhal](https://github.com/mynameismon) - Admin (2024-2025), Moderator (2023-2024)
 - [Chinmay Sharma](https://ubermayinch.github.io/) - Admin (2024-2025)
+- Salvik Nautiyal - Moderator (2024-2026)

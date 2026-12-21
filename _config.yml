@@ -3,6 +3,9 @@ repository: iiittheorygroup/iiittheorygroup.github.io
 markdown: CommonMarkGhPages
 commonmark:
   extensions: ["table"]
+  # Allow raw HTML in pages (e.g. the Google Sheets <iframe>s). Without this,
+  # the renderer replaces it with "<!-- raw HTML omitted -->".
+  options: ["UNSAFE"]
 
 # Pinned theme release. The old `pmarsceill/just-the-docs` name just redirected
 # to the theme's latest development code, so the look could change without
