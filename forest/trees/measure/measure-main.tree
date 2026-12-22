@@ -1,0 +1,15 @@
+\title{Measure Theory}
+\date{2026-12-22}
+
+\p{
+    List of measure theory definitions. TODO: add some intuition.
+}
+
+\transclude{measure-0001}
+\transclude{measure-0002}
+\p{It is important to note that as the name suggests, countable additivity means the property holds for countably infinite sequences of disjoint sets in #{\mathcal E}. This property allows us to deal with limits as we will see later.}
+
+\p{If #{\mu(E)=1}, the triple #{(E,\mathcal E,\mu)} is called a probability space and #{\mu} is called a probability measure.}
+
+\p{A measurable space is not required to define a measure. It was done here for convenience of exposition. For a measure defined on a collection of sets #{\mathcal A} that may not be a #{\sigma}-algebra, the second axiom additionally requires that #{\cup_nA_n\in\mathcal A}. For a sigma algebra, this is true by definition. Similar simplifications will be done throughout, refer a standard book on measure theory for all the gory details.}
+\transclude{measure-0003}

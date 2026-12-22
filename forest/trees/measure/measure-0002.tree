@@ -1,0 +1,14 @@
+\title{Measure Space}
+\taxon{Definition}
+\date{2026-12-22}
+
+\p{
+    A measurable space #{(E,\mathcal E)} equipped with a function #{\mu:\mathcal E\rightarrow\mathbb{R}_+\cup\{\infty\}}  (here #{\mathbb R_+} refers to the set of non-negative reals) called a measure is called a measure space given that #{\mu} satisfies the following axioms:
+    \ol{
+        \li{#{\mu(\phi)=0}}
+        \li{
+            \strong{Countable additivity}: If #{A_1,A_2,\dots\in\mathcal E} are disjoint then,
+            ##{\mu(\cup_n)=\sum_n\mu(A_n)}. 
+        }
+    }
+}

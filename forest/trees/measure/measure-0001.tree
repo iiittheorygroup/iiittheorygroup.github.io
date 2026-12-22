@@ -1,0 +1,11 @@
+\title{Measurable Space}
+\taxon{Definition}
+\date{2026-12-22}
+
+\p{
+    A measurable space #{(E,\mathcal E)} has two components: the set #{E} and #{\mathcal E} referred to as a #{\sigma}-algebra of subsets of #{E}. #{\mathcal E} is required to satisfy the following axioms:
+    \ol{
+        \li{#{\phi\in\mathcal E}}
+        \li{#{\mathcal E} should be closed under \em{countable} unions and complements}
+    }
+}
