@@ -2,14 +2,25 @@
 \date{2026-12-22}
 
 \p{
-    List of measure theory definitions. TODO: add some intuition.
+    The goal of this tree is to define the Lebesgue measure. Before getting into the gory details, allow me to attempt at motivating this intuitively. This is a formalism for the intuitive notion of length in a way that doesn't bring up paradoxes and pathological behaviour. So what we need is a function that in a Euclidean space can, map sets in this space to a number which we will call the "measure" of that set. 
+    
+    The Lebesgue Measure specifically is such a function that maps an interval #{[a,b]} to #{b-a} and has an appropriate generalization to higher dimensions. It is a "measure" that closely attempts to represent "volume". I will attempt to bring up the reason this theory gets so strange and elaborate as we go along. (Teaser: look up the Banach-Tarski paradox and Vitali sets)
 }
 
-\transclude{measure-0001}
-\transclude{measure-0002}
+\transclude{measure-measurable}
+\transclude{measure-measure}
 \p{It is important to note that as the name suggests, countable additivity means the property holds for countably infinite sequences of disjoint sets in #{\mathcal E}. This property allows us to deal with limits as we will see later.}
 
 \p{If #{\mu(E)=1}, the triple #{(E,\mathcal E,\mu)} is called a probability space and #{\mu} is called a probability measure.}
 
-\p{A measurable space is not required to define a measure. It was done here for convenience of exposition. For a measure defined on a collection of sets #{\mathcal A} that may not be a #{\sigma}-algebra, the second axiom additionally requires that #{\cup_nA_n\in\mathcal A}. For a sigma algebra, this is true by definition. Similar simplifications will be done throughout, refer a standard book on measure theory for all the gory details.}
-\transclude{measure-0003}
+\p{
+    A measurable space is not required to define a measure. It was done here for convenience of exposition. A measure can be defined on a set equipped with an algebra which unlike a #{\sigma}-algebra is closed under \em{finite} unions but need not be closed under \em{countable} unions. For a measure defined on an algebra #{\mathcal A} that may not be a #{\sigma}-algebra, the second axiom additionally requires that #{\cup_nA_n\in\mathcal A}. Similar simplifications will be done throughout, refer a standard book on measure theory for these details.
+}
+
+\p{
+    Neither a #{\sigma}-algebra nor an algebra are required to contain all the sets in #{2^E}, this means that not all sets are "measurable" i.e. we choose not to assign a measure to some sets. This deals with some of the pathological behaviour that arises when naively defining a notion of "length".
+}
+
+\transclude{measure-vitali}
+
+\transclude{measure-continuity}
