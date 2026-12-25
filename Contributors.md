@@ -38,3 +38,11 @@ forester build                            # writes the site to forest/output/
 Then open `forest/output/forest/index.html`, or for working links serve the folder with `python3 -m http.server -d output` and visit http://localhost:8000/forest/.
 
 Tree addresses must be unique and should not be renamed once published, since other trees and external pages link to them. Use the `iiit` prefix for general notes.
+
+To get something like a live preview:
+```sh
+cd forest
+watchexec -w trees -e tree -- opam exec --switch=forester -- forester build
+```
+
+Then use the above steps to open the page which should update whenever changes are made. Refreshes are needed to view the changes.

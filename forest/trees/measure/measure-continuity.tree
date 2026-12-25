@@ -1,0 +1,18 @@
+\title{Continuity}
+\taxon{Theorem}
+\date{2026-12-22}
+
+\p{
+    Given measure space #{(E,\mathcal E,\mu)}, the following are true:
+    \ol{
+        \li{
+            \strong{Continuity from below}: If #{(A_n)_{n\ge 1}} are in #{\mathcal E} and #{A_n\uparrow A} i.e. #{A_1\subseteq A_2\dots} and #{A_n\subseteq A\quad\forall n\ge 1}, then #{\mu(A_n)\uparrow\mu(A)} with an abuse of notation. The latter #{\uparrow} means that #{\mu(A_n)} forms an increasing sequence with limit #{\mu(A)} and that #{\mu(A_n)\le\mu(A)\quad\forall n\ge 1}. "#{\downarrow}" will be used subsequently with the same abuse of notation and can be understood to be analogously defined with the inequality and subset signs flipped.
+        }
+        \li{
+            \strong{Continuity from above}: If #{(A_n)_{n\ge 1}} are in #{\mathcal E} and #{A_n\downarrow A}, then #{\mu(A_n)\downarrow\mu(A)}.
+        }
+        \li{
+            \strong{Countable subadditivity}: If #{(A_n)_{n\ge 1}} are in #{\mathcal E} then ##{\mu(\cup_n A_n)\le\sum_n\mu(A_n)}
+        }
+    }
+}

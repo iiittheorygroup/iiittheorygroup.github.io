@@ -1,0 +1,9 @@
+\title{Vitali set}
+\taxon{Example}
+\date{2026-12-22}
+
+\p{
+    The Vitali set is an example of a set that can't be assigned a measure, a \em{non-measurable} set. The construction of this set requires the Axiom of Choice (AoC). We want measure theory to work irrespective of the inclusion of AoC.
+
+    TODO: fill this in
+}
